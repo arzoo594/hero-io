@@ -8,7 +8,8 @@ import Root from "./assets/Components/Root.jsx";
 import Home from "./assets/Components/Home.jsx";
 import Apps from "./assets/Components/Apps.jsx";
 import Installation from "./assets/Components/Installation.jsx";
-import LoadAllData from "./assets/Components/LoadAllData.jsx";
+import AppsDetails from "./assets/Components/AppsDetails.jsx";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -19,12 +20,17 @@ const router = createBrowserRouter([
         Component: Home,
         loader: () => fetch("/heroIoData.json").then((res) => res.json()),
       },
-      { path: "apps", Component: Apps },
-      { path: "installation", Component: Installation },
       {
-        path: "all-data",
+        path: "apps",
         loader: () => fetch("/heroIoData.json").then((res) => res.json()),
-        Component: LoadAllData,
+        Component: Apps,
+      },
+      { path: "installation", Component: Installation },
+
+      {
+        path: "/appsDetails/:id",
+        loader: () => fetch("/heroIoData.json").then((res) => res.json()),
+        element: <AppsDetails />,
       },
     ],
   },

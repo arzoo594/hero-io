@@ -9,6 +9,7 @@ import { FcRating } from "react-icons/fc";
 const Home = () => {
   const allData = useLoaderData();
   const sixData = allData.slice(0, 8);
+  console.log(sixData);
 
   return (
     <div>
@@ -93,7 +94,7 @@ const Home = () => {
       </div>
       <div className="flex justify-center">
         <Link
-          to="/all-data"
+          to="/apps"
           className="items-center text-center justify-center flex p-2 rounded-md text-white font-medium bg-gradient-to-r from-[#632EE3] to-[#9F62F2] w-[150px] mb-10"
         >
           Show All

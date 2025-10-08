@@ -15,13 +15,11 @@ const SliceData = ({ item }) => {
 
       <p className="font-bold mb-4 w-9/12 mx-auto ">{description}</p>
       <div className="flex justify-around w-full">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 bg-purple-100 p-2 rounded-2xl">
           <FaArrowCircleDown className="text-blue-600 text-xl" />
-          <span className="text-blue-600 font-medium">
-            {downloads.toLocaleString()}
-          </span>
+          <span className="text-blue-600 font-medium">{downloads}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 bg-orange-100 p-2 rounded-2xl">
           <FcRating className="text-yellow-500 text-xl" />
           <span className="text-yellow-500 font-medium">{ratingAvg}</span>
         </div>
