@@ -3,16 +3,17 @@ import { FaArrowCircleDown } from "react-icons/fa";
 import { FcRating } from "react-icons/fc";
 
 const SliceData = ({ item }) => {
-  const { image, downloads, ratingAvg, companyName } = item;
+  const { image, downloads, ratingAvg, companyName, description } = item;
 
   return (
-    <div className="border p-4 rounded-lg shadow-md flex flex-col items-center hover:shadow-lg transition duration-300">
+    <div className="border p-4 rounded-lg  flex flex-col items-center bg-white">
       <img
         src={image}
         alt={companyName}
-        className="w-32 h-32 object-contain mb-4"
+        className="w-full bg-gray-200 p-2 h-32 object-contain mb-4"
       />
-      <p className="font-semibold mb-4 text-center">{companyName}</p>
+
+      <p className="font-bold mb-4 w-9/12 mx-auto ">{description}</p>
       <div className="flex justify-around w-full">
         <div className="flex items-center gap-2">
           <FaArrowCircleDown className="text-blue-600 text-xl" />

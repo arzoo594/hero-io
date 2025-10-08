@@ -8,6 +8,7 @@ import Root from "./assets/Components/Root.jsx";
 import Home from "./assets/Components/Home.jsx";
 import Apps from "./assets/Components/Apps.jsx";
 import Installation from "./assets/Components/Installation.jsx";
+import LoadAllData from "./assets/Components/LoadAllData.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -20,6 +21,11 @@ const router = createBrowserRouter([
       },
       { path: "apps", Component: Apps },
       { path: "installation", Component: Installation },
+      {
+        path: "all-data",
+        loader: () => fetch("/heroIoData.json").then((res) => res.json()),
+        Component: LoadAllData,
+      },
     ],
   },
 ]);

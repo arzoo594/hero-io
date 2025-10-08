@@ -1,9 +1,10 @@
 import React from "react";
 import { Link, NavLink } from "react-router";
 import { FaGithub } from "react-icons/fa";
+import logo from "../Images/logo.png";
 const Navbar = () => {
   return (
-    <div className="w-11/12 mx-auto ">
+    <div className=" ">
       <div className="navbar bg-base-100 shadow-sm">
         <div className="navbar-start">
           <div className="dropdown">
@@ -40,13 +41,18 @@ const Navbar = () => {
             </ul>
           </div>
           <Link to="/" className="btn btn-ghost text-2xl font-semibold">
+            {" "}
+            <img className="w-[30px]" src={logo} alt="" />
             HERO.IO
           </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
             <li>
-              <NavLink to="/">Home</NavLink>
+              <NavLink to="/">
+                {" "}
+                <img className="" src="" alt="" /> Home
+              </NavLink>
             </li>
             <li>
               <NavLink to="/apps">Apps</NavLink>
