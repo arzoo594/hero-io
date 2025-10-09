@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const getInstalledApps = () => {
   const stored = localStorage.getItem("installedApps");
@@ -19,9 +21,11 @@ const Installation = () => {
     setInstalledApps(getInstalledApps());
   }, []);
 
-  const handleUninstall = (id) => {
+  const handleUninstall = (id, title) => {
     removeInstalledApp(id);
     setInstalledApps(getInstalledApps());
+
+    toast.info(`${title} uninstalled successfully!`);
   };
 
   const handleSortChange = (e) => {
@@ -108,7 +112,7 @@ const Installation = () => {
             <p className="text-2xl mb-4">{app.description}</p>
 
             <button
-              onClick={() => handleUninstall(app.id)}
+              onClick={() => handleUninstall(app.id, app.title)}
               className="bg-red-500 text-white px-4 py-2 rounded-lg"
             >
               Uninstall
@@ -116,6 +120,18 @@ const Installation = () => {
           </div>
         </div>
       ))}
+
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </div>
   );
 };

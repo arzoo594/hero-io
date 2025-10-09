@@ -42,7 +42,7 @@ const Navbar = () => {
           </div>
           <Link to="/" className="btn btn-ghost text-2xl font-semibold">
             {" "}
-            <img className="w-[30px]" src={logo} alt="" />
+            <img className="w-[30px] animate-spin" src={logo} alt="" />
             HERO.IO
           </Link>
         </div>

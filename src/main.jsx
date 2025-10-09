@@ -10,6 +10,7 @@ import Apps from "./assets/Components/Apps.jsx";
 import Installation from "./assets/Components/Installation.jsx";
 import AppsDetails from "./assets/Components/AppsDetails.jsx";
 import ErrorPage from "./assets/Components/ErrorPage.jsx";
+import AppsNotFound from "./assets/Components/AppsNotFound.jsx";
 
 const router = createBrowserRouter([
   {
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
         path: "/appsDetails/:id",
         loader: () => fetch("/heroIoData.json").then((res) => res.json()),
         element: <AppsDetails />,
+        errorElement: <AppsNotFound />,
       },
     ],
   },

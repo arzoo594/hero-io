@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { useLoaderData, useParams, useNavigate } from "react-router";
+import { useLoaderData, useParams, useNavigate, Link } from "react-router";
+import { RiSignalWifiErrorFill } from "react-icons/ri";
 import {
   BarChart,
   Bar,
@@ -9,6 +10,8 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const getInstalledApps = () => {
   const stored = localStorage.getItem("installedApps");
@@ -42,13 +45,32 @@ const AppsDetails = () => {
   }, [singleApp]);
 
   if (!singleApp) {
-    return <h2 className="text-center mt-10 text-red-500">App not found!</h2>;
+    return (
+      <div className="w-11/12 mx-auto py-20 text-center flex flex-col items-center gap-6">
+        <RiSignalWifiErrorFill className="text-6xl text-red-500" />
+        <h1 className="text-4xl font-bold">App Not Found</h1>
+        <p className="text-xl text-gray-500">
+          The app you are looking for does not exist or has been removed.
+        </p>
+        <Link
+          to="/"
+          className="mt-4 px-6 py-3 bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white rounded-full font-semibold hover:opacity-90 transition"
+        >
+          Back to Home
+        </Link>
+      </div>
+    );
   }
 
   const handleInstall = () => {
     addInstalledApp(singleApp);
     setIsInstalled(true);
-    navigate("/installation");
+
+    toast.success(`${singleApp.title} installed successfully!`);
+
+    setTimeout(() => {
+      navigate("/installation");
+    }, 1500);
   };
 
   return (
@@ -116,6 +138,18 @@ const AppsDetails = () => {
         <p className="text-5xl font-bold">Description</p>
         <p className="mt-3 text-2xl">{singleApp.description}</p>
       </div>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </div>
   );
 };
