@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useLoaderData, useParams, useNavigate, Link } from "react-router";
+import { useLoaderData, useParams, Link } from "react-router";
 import { RiSignalWifiErrorFill } from "react-icons/ri";
 import {
   BarChart,
@@ -30,7 +30,6 @@ const addInstalledApp = (app) => {
 const AppsDetails = () => {
   const data = useLoaderData();
   const { id } = useParams();
-  const navigate = useNavigate();
   const singleApp = data.find((app) => app.id === parseInt(id));
 
   const [isInstalled, setIsInstalled] = useState(false);
@@ -67,10 +66,6 @@ const AppsDetails = () => {
     setIsInstalled(true);
 
     toast.success(`${singleApp.title} installed successfully!`);
-
-    setTimeout(() => {
-      navigate("/installation");
-    }, 1500);
   };
 
   return (
