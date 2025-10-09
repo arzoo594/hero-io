@@ -25,8 +25,11 @@ const router = createBrowserRouter([
         loader: () => fetch("/heroIoData.json").then((res) => res.json()),
         Component: Apps,
       },
-      { path: "installation", Component: Installation },
 
+      {
+        path: "/installation",
+        element: <Installation />,
+      },
       {
         path: "/appsDetails/:id",
         loader: () => fetch("/heroIoData.json").then((res) => res.json()),

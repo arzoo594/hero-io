@@ -1,9 +1,79 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+const getInstalledApps = () => {
+  const stored = localStorage.getItem("installedApps");
+  return stored ? JSON.parse(stored) : [];
+};
+
+const removeInstalledApp = (id) => {
+  const existing = getInstalledApps();
+  const updated = existing.filter((app) => app.id !== id);
+  localStorage.setItem("installedApps", JSON.stringify(updated));
+};
 
 const Installation = () => {
+  const [installedApps, setInstalledApps] = useState([]);
+
+  useEffect(() => {
+    setInstalledApps(getInstalledApps());
+  }, []);
+
+  const handleUninstall = (id) => {
+    removeInstalledApp(id);
+    setInstalledApps(getInstalledApps());
+  };
+
   return (
-    <div>
-      <p>this is a installtion page</p>
+    <div className="w-11/12 mx-auto py-10">
+      <h2 className="text-3xl font-bold mb-6">Installed Apps</h2>
+      {installedApps.length === 0 && <p>No apps installed yet.</p>}
+
+      {installedApps.map((app) => (
+        <div
+          key={app.id}
+          className="w-11/12 mx-auto py-6 flex flex-col md:flex-row items-start gap-10 border rounded-xl mb-6"
+        >
+          <img
+            src={app.image}
+            alt={app.title}
+            className="w-48 h-48 object-contain mb-4 md:mb-0"
+          />
+
+          <div>
+            <h1 className="text-3xl font-bold mb-4">{app.title}</h1>
+            <p className="text-2xl border-b-1 pb-3">
+              Developed By <span className="text-purple-400">Arzoo</span>
+            </p>
+
+            <div className="flex gap-6 mt-4 mb-6">
+              <div>
+                <p className="text-2xl">⬇️</p>
+                <p>Downloads</p>
+                <p className="font-extrabold text-2xl">{app.downloads}</p>
+              </div>
+              <div>
+                <p className="text-2xl">⭐</p>
+                <p>Average Rating</p>
+                <p className="font-extrabold text-2xl">{app.ratingAvg}</p>
+              </div>
+              <div>
+                <p className="text-2xl">😍</p>
+                <p>Reviews</p>
+                <p className="font-extrabold text-2xl">{app.reviews}</p>
+              </div>
+            </div>
+
+            <p className="text-2xl mb-4">{app.description}</p>
+
+            <button
+              onClick={() => handleUninstall(app.id)}
+              className="bg-red-500 text-white px-4 py-2 rounded-lg"
+            >
+              Uninstall
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
   );
 };
