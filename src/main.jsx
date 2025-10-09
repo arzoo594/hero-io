@@ -9,11 +9,13 @@ import Home from "./assets/Components/Home.jsx";
 import Apps from "./assets/Components/Apps.jsx";
 import Installation from "./assets/Components/Installation.jsx";
 import AppsDetails from "./assets/Components/AppsDetails.jsx";
+import ErrorPage from "./assets/Components/ErrorPage.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
