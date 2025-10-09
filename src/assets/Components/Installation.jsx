@@ -13,6 +13,7 @@ const removeInstalledApp = (id) => {
 
 const Installation = () => {
   const [installedApps, setInstalledApps] = useState([]);
+  const [sortOrder, setSortOrder] = useState("");
 
   useEffect(() => {
     setInstalledApps(getInstalledApps());
@@ -23,10 +24,51 @@ const Installation = () => {
     setInstalledApps(getInstalledApps());
   };
 
+  const handleSortChange = (e) => {
+    const order = e.target.value;
+    setSortOrder(order);
+
+    const appsCopy = [...installedApps];
+
+    if (order === "High-Low") {
+      appsCopy.sort((a, b) => b.downloads - a.downloads);
+    } else if (order === "Low-High") {
+      appsCopy.sort((a, b) => a.downloads - b.downloads);
+    }
+
+    setInstalledApps(appsCopy);
+  };
+
   return (
     <div className="w-11/12 mx-auto py-10">
-      <h2 className="text-3xl font-bold mb-6">Installed Apps</h2>
-      {installedApps.length === 0 && <p>No apps installed yet.</p>}
+      <h2 className="text-3xl font-bold mb-2 text-center">
+        Your Installation Page
+      </h2>
+      <p className="text-center mb-4 text-gray-500">
+        Explore All Trending Apps on the Market developed by us
+      </p>
+
+      {installedApps.length > 0 && (
+        <div className="flex justify-between items-center mb-6">
+          <p className="text-gray-700 text-lg">
+            Total Installed Apps: {installedApps.length}
+          </p>
+
+          <select
+            value={sortOrder}
+            onChange={handleSortChange}
+            className="border p-2 rounded-lg text-lg"
+          >
+            <option value="">Sort by Downloads</option>
+            <option value="High-Low">High-Low</option>
+            <option value="Low-High">Low-High</option>
+          </select>
+        </div>
+      )}
+
+      {installedApps.length === 0 && (
+        <p className="text-center">No apps installed yet.</p>
+      )}
 
       {installedApps.map((app) => (
         <div
