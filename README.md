@@ -1,16 +1,26 @@
-# React + Vite
+# Projects Name : Hero IO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Description
 
-Currently, two official plugins are available:
+Hero IO is a modern web application that showcases various apps available in the market. Users can browse, search, and view detailed information about each app. Additionally, users can install apps to their local storage and manage them via an installation page. It features a clean UI, interactive charts for ratings, and smooth notifications using toast messages.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Browse all apps with images, descriptions, ratings, downloads, and reviews.
+- Search apps by name in real-time.
+- Install apps to local storage and manage them in the installation page.
+- Uninstall apps with toast notifications.
+- View ratings chart for each app using Recharts.
+- Responsive design for desktop and mobile.
+- Error handling for apps not found.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** - Frontend library for building UI components.
+- **React Router** - For client-side routing and dynamic pages.
+- **Tailwind CSS** - For styling and responsive design.
+- **Recharts** - For rendering ratings charts.
+- **React Toastify** - For toast notifications.
+- **LocalStorage** - To store installed apps locally.
+- **React Icons** - For icons in the app.
+- **Vite** - For project bundling and fast development.
